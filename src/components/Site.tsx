@@ -122,7 +122,7 @@ export default function Site({ lang }: L) {
             </div>
             <div id="platforms" className="platforms">
               <h3 data-r>{UI.platformsTitle[lang]}</h3>
-              <ul>{PLATFORMS.map((p) => <li key={p.name} data-r><a href={p.url} target="_blank" rel="noopener noreferrer" data-ev="OpenProject" data-evd={p.name}><b dir="ltr">{p.name}</b><span>{p.text[lang]}</span><ArrowUpRight aria-hidden="true" /></a></li>)}</ul>
+              <ul>{PLATFORMS.map((p) => <li key={p.name} data-r><a href={p.url} target="_blank" rel="noopener noreferrer" data-ev="OpenProject" data-evd={p.name}><span className="plat"><Image src={`/work/${p.shot}.webp`} width={1440} height={900} sizes="(max-width:900px) 94vw, 30vw" alt="" /></span><b dir="ltr">{p.name}</b><span>{p.text[lang]}</span><ArrowUpRight aria-hidden="true" /></a></li>)}</ul>
             </div>
             <div className="archive">
               <h3 data-r>{UI.archiveTitle[lang]}</h3><p data-r>{UI.archiveText[lang]}</p>
