@@ -6,11 +6,15 @@ import { signal } from "./signal";
 
 const N = 34;
 const W = "#ffffff";
-const O = "#ff5a1f";
+const O = "#ff4d00";
 type P = (x: number, y: number, w: number, h: number, c?: string) => void;
 
 // Each shape is pixel art drawn on a 34 by 34 grid.
 const DRAW: ((r: P) => void)[] = [
+  (r) => {
+    r(1, 26, 32, 6); r(7, 18, 6, 8); r(17, 16, 6, 10); r(27, 12, 6, 14);
+    r(13, 2, 4, 4, O); r(9, 8, 4, 4, O); r(17, 8, 4, 4, O);
+  },
   (r) => {
     for (let i = 0; i < 9; i++) {
       r(9 - i, 8 + i, 3, 1); r(9 - i, 25 - i, 3, 1);

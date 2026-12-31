@@ -63,11 +63,13 @@ export const UI = {
     "I'm Ahmed Shoieb, a software developer in Cairo with more than 3 years of experience. Before software I worked with corporate clients at CIB, so I look at the business before writing the first line of code.",
   ),
   cv: T("حمّل السيرة الذاتية", "Download CV"),
+  footLine: T("من أول بيكسل لحد أول عميل.", "From the first pixel to the first customer."),
   copyright: T("تصميم وبرمجة أحمد شعيب", "Designed and built by Ahmed Shoieb"),
   other: T("English", "العربية"),
 };
 
 export const SHAPES: Text[] = [
+  T("شعيب", "Shoieb"),
   T("كود", "Code"),
   T("تطبيق", "App"),
   T("إعلان", "Ad"),
@@ -100,11 +102,16 @@ export const WARDA = {
   ad: T("إعلان فيديو", "Video ad"),
   landing: T("صفحة هبوط", "Landing page"),
   designs: T("تصميمات الإعلانات", "Ad designs"),
+  pages: [
+    { shot: "warda-ar", t: T("النسخة العربي", "Arabic version") },
+    { shot: "warda-product", t: T("صفحة منتج", "Product page") },
+    { shot: "warda-blog", t: T("المدونة", "Blog") },
+  ],
 };
 
 export type Case = {
   id: string; name: string; kind: Text; text: Text; points: Text[]; tags: string[];
-  url?: string; bg: string; fg: string; accent: string; demo?: boolean;
+  url?: string; tone: "ink" | "paper"; demo?: boolean;
   view: "stack" | "phones" | "site"; shots: string[];
 };
 
@@ -117,7 +124,7 @@ export const CASES: Case[] = [
     ),
     points: [T("CRM ونقطة بيع POS", "CRM and point of sale"), T("مخازن وتصنيع", "Warehouse and manufacturing"), T("عقود وفواتير ومرتبات", "Contracts, invoices and payroll"), T("عربي وإنجليزي", "Arabic and English")],
     tags: ["Next.js", "Python", "FastAPI", "PostgreSQL", "Supabase", "Gemini"],
-    bg: "#0a1836", fg: "#ffffff", accent: "#5b9bff", demo: true, view: "stack", shots: ["operix", "operix-erp", "operix-pos"],
+    tone: "ink", demo: true, view: "stack", shots: ["operix", "operix-erp", "operix-pos"],
   },
   {
     id: "narinos", name: "Narino's", kind: T("تطبيق موبايل لكافيه", "Coffee shop mobile app"),
@@ -127,7 +134,7 @@ export const CASES: Case[] = [
     ),
     points: [T("13 شاشة كاملة", "13 complete screens"), T("برنامج نقاط ومكافآت", "Points and rewards"), T("تخصيص الطلب", "Custom orders"), T("دفع كارت أو محفظة أو كاش", "Card, wallet or cash checkout")],
     tags: ["React Native", "Expo"],
-    bg: "#f6e3d2", fg: "#3d0c26", accent: "#8a1f52", demo: true, view: "phones", shots: ["narinos-rewards", "narinos-home", "narinos-detail"],
+    tone: "paper", demo: true, view: "phones", shots: ["narinos-rewards", "narinos-home", "narinos-detail"],
   },
   {
     id: "vista-hub", name: "Vista Hub", kind: T("لوحة تحكم رحلات", "Travel admin dashboard"),
@@ -137,7 +144,7 @@ export const CASES: Case[] = [
     ),
     points: [T("واجهة عربية بالكامل", "Fully Arabic interface"), T("مراجعة محتوى وبلاغات", "Content and report moderation"), T("صلاحيات وأدوار", "Roles and permissions"), T("مراقبة حالة النظام", "System health monitoring")],
     tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
-    bg: "#ff6a13", fg: "#1c0b00", accent: "#1c0b00", demo: true, view: "stack", shots: ["vistahub-home", "vistahub-trips", "vistahub-users"],
+    tone: "ink", demo: true, view: "stack", shots: ["vistahub-home", "vistahub-trips", "vistahub-users"],
   },
   {
     id: "design-hub", name: "Design Hub", kind: T("موقع مكتب تصميم داخلي", "Interior design studio site"),
@@ -147,7 +154,7 @@ export const CASES: Case[] = [
     ),
     points: [T("معرض مشاريع بالصور والفيديو", "Photo and video project gallery"), T("لوحة تحكم كاملة للمحتوى", "Full content admin"), T("عربي وإنجليزي", "Arabic and English"), T("صفحات مجهزة لجوجل", "Pages prepared for Google")],
     tags: ["React 19", "Vite", "Supabase"], url: "https://designhub.uno/",
-    bg: "#12403a", fg: "#ffffff", accent: "#6fd0bd", view: "site", shots: ["designhub", "designhub-m"],
+    tone: "paper", view: "site", shots: ["designhub-long", "designhub-work", "designhub-m"],
   },
 ];
 
