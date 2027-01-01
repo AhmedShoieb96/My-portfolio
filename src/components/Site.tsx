@@ -171,7 +171,7 @@ export default function Site({ lang }: L) {
 
         <section id="about" className="about" data-view="About">
           <div className="wrap">
-            <div className="photo" data-s="in"><Image src="/work/ahmed.webp" width={767} height={819} sizes="(max-width:900px) 94vw, 38vw" alt={UI.name[lang]} /></div>
+            <div className="photo" data-s="in"><Image src="/work/ahmed-2027.webp" width={895} height={1120} sizes="(max-width:900px) 94vw, 38vw" alt={UI.name[lang]} /></div>
             <div>
               <h2 data-r>{UI.aboutTitle[lang]}</h2>
               <p data-r>{UI.aboutText[lang]}</p>
