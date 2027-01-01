@@ -172,7 +172,6 @@ export const CASES: Case[] = [
 export const INDEX: { name: string | Text; shot: string; text?: Text; url?: string; demo?: boolean; team?: boolean }[] = [
   { name: "Golden Host", shot: "goldenhost", team: true, url: "https://goldenhost.co/", text: T("بوابة التأشيرات، ولوحة الأدمن والموردين، ودفع بـ Tamara وApple Pay وWalaaOne.", "Visa portal, admin and vendor dashboard, and payments with Tamara, Apple Pay and WalaaOne.") },
   { name: "Golden Ticket", shot: "golden4tic", team: true, url: "https://golden4tic.com/", text: T("محفظة الموردين، ولوحة التحكم، ودفع بـ Apple Pay وMyFatoorah والراجحي.", "Vendor wallet, dashboard, and payments with Apple Pay, MyFatoorah and Al Rajhi.") },
-  { name: "TikEvent", shot: "tikevent", team: true, url: "https://v2.tikevent.com/", text: T("نظام الدخول، والصفحة الرئيسية، وحساب المستخدم، وتذاكر الدعم.", "Sign-in, home page, user accounts and support tickets.") },
   { name: "Vista Tech", shot: "vista-tech", text: T("موقع شركة برمجيات بالعربي والإنجليزي، ومعاه صفحة لمنتج Vista SaaS.", "A bilingual software company site, with a page for its Vista SaaS product.") },
   { name: "Ahram Dev", shot: "ahram-dev", text: T("موقع شركة تطوير، بصفحة لكل خدمة وصور مشاركة بتتولّد لوحدها.", "A development company site with a page per service and share images generated automatically.") },
   { name: "TaskFlow", shot: "taskflow", text: T("إدارة مهام بالسحب والإفلات، ومعاها 24 اختبار تلقائي وتشغيل بـ Docker.", "Drag and drop task management, with 24 automated tests and Docker setup."), demo: true },
