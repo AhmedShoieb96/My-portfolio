@@ -3,29 +3,23 @@
 import { useEffect } from "react";
 import { signal } from "./signal";
 
-/** Scroll reveals, pixel wipes, parallax and local page events. Content stays visible without it. */
+/**
+ * One scroll loop for the page. Elements with data-s get --p from 0 to 1:
+ * "in" while entering, "thru" across the whole pass. Lists with data-focus light the row nearest the middle.
+ */
 export default function Motion() {
   useEffect(() => {
     signal("PageView", location.pathname);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const all = <T extends HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
     const cleanup: (() => void)[] = [];
 
     const named = new IntersectionObserver(
       (es) => es.forEach((e) => { if (e.isIntersecting) { signal("ViewContent", (e.target as HTMLElement).dataset.view); named.unobserve(e.target); } }),
       { rootMargin: "-40% 0px -40% 0px" },
     );
-    document.querySelectorAll("[data-view]").forEach((el) => named.observe(el));
+    all("[data-view]").forEach((el) => named.observe(el));
     cleanup.push(() => named.disconnect());
-
-    // The hero and the form already offer a way to get in touch.
-    const float = document.querySelector(".float");
-    const near = new Set<Element>();
-    const hide = new IntersectionObserver((es) => {
-      es.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target)));
-      float?.classList.toggle("away", near.size > 0);
-    });
-    document.querySelectorAll("#top, #quote").forEach((el) => hide.observe(el));
-    cleanup.push(() => hide.disconnect());
 
     const click = (e: MouseEvent) => {
       const a = (e.target as Element).closest<HTMLElement>("[data-ev]");
@@ -35,56 +29,46 @@ export default function Motion() {
     cleanup.push(() => document.removeEventListener("click", click));
 
     const marks = [25, 50, 75, 90];
-    const moving = still ? [] : [...document.querySelectorAll<HTMLElement>("[data-p]")];
-    let queued = false;
-    const onScroll = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        const vh = innerHeight;
-        const depth = ((scrollY + vh) / document.documentElement.scrollHeight) * 100;
-        while (marks.length && depth >= marks[0]) signal("Scroll", marks.shift() + "%");
-        const at = moving.map((el) => el.parentElement!.getBoundingClientRect());
-        moving.forEach((el, i) => {
-          const r = at[i];
-          if (r.bottom < -200 || r.top > vh + 200) return;
-          const k = (r.top + r.height / 2 - vh / 2) / vh;
-          el.style.translate = `0 ${Math.round(k * Number(el.dataset.p))}px`;
-        });
+    const scenes = still ? [] : all("[data-s]");
+    const lists = all("[data-focus]").map((l) => [...l.children] as HTMLElement[]);
+    lists.forEach((rows) => rows.forEach((r) => r.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") rows.forEach((x) => x.classList.toggle("on", x === r));
+    })));
+    const nav = document.querySelector<HTMLElement>(".nav")!;
+    let last = scrollY, queued = false;
+    const run = () => {
+      queued = false;
+      const vh = innerHeight;
+      const depth = ((scrollY + vh) / document.documentElement.scrollHeight) * 100;
+      while (marks.length && depth >= marks[0]) signal("Scroll", marks.shift() + "%");
+      if (Math.abs(scrollY - last) > 6) { nav.classList.toggle("up", scrollY > last && scrollY > 120); last = scrollY; }
+      const at = scenes.map((el) => el.getBoundingClientRect());
+      scenes.forEach((el, i) => {
+        const r = at[i];
+        if (r.bottom < -vh || r.top > vh * 2) return;
+        const p = el.dataset.s === "thru" ? (vh - r.top) / (vh + r.height) : (vh - r.top) / (vh * 0.85);
+        el.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
+      });
+      lists.forEach((rows) => {
+        const box = rows[0].parentElement!.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > vh) return;
+        let best = rows[0], near = Infinity;
+        rows.forEach((r) => { const b = (r.querySelector("[data-row]") ?? r).getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - vh / 2); if (d < near) { near = d; best = r; } });
+        rows.forEach((r) => r.classList.toggle("on", r === best));
       });
     };
-    onScroll();
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
+    run();
     addEventListener("scroll", onScroll, { passive: true });
-    cleanup.push(() => removeEventListener("scroll", onScroll));
+    addEventListener("resize", onScroll);
+    cleanup.push(() => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); });
 
     if (!still) {
-      const wipes = document.querySelectorAll<HTMLElement>("[data-wipe]");
-      const items = document.querySelectorAll<HTMLElement>("[data-r]");
-      const below = (el: Element) => el.getBoundingClientRect().top > innerHeight * 0.9;
       const io = new IntersectionObserver(
-        (es) => es.forEach((e) => {
-          if (!e.isIntersecting) return;
-          io.unobserve(e.target);
-          e.target.classList.add("in");
-          const tiles = e.target.querySelector(".tiles");
-          if (tiles) setTimeout(() => tiles.remove(), 1300);
-        }),
-        { rootMargin: "0px 0px -12% 0px" },
+        (es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("in"); } }),
+        { rootMargin: "0px 0px -14% 0px" },
       );
-      items.forEach((el) => { if (below(el)) { el.classList.add("wait"); io.observe(el); } });
-      wipes.forEach((el) => {
-        if (!below(el)) return;
-        const box = document.createElement("div");
-        box.className = "tiles";
-        for (let i = 0; i < 96; i++) {
-          const s = document.createElement("i");
-          s.style.animationDelay = Math.round(Math.random() * 700) + "ms";
-          box.append(s);
-        }
-        el.append(box);
-        io.observe(el);
-      });
+      all("[data-r]").forEach((el) => { if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add("wait"); io.observe(el); } });
       cleanup.push(() => io.disconnect());
     }
     return () => cleanup.forEach((f) => f());

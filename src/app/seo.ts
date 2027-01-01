@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SITE, UI, type Lang } from "@/content";
 
-export const viewport: Viewport = { themeColor: "#0b0b0c" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export function meta(lang: Lang): Metadata {
   const path = lang === "ar" ? "/" : "/en";

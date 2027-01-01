@@ -10,9 +10,8 @@ export default function Nav({ lang }: { lang: Lang }) {
   const links = [["#work", UI.navWork], ["#build", UI.navBuild], ["#grow", UI.navGrow], ["#about", UI.navAbout]] as const;
   return (
     <header className="nav" data-open={open}>
-      <a href="#top" className="brand">
-        <Mark size={36} />
-        {UI.name[lang]}
+      <a href="#top" className="brand" aria-label={UI.name[lang]}>
+        <Mark lang={lang} />
       </a>
       <nav id="menu" onClick={() => setOpen(false)}>
         {links.map(([h, t]) => <a key={h} href={h}>{t[lang]}</a>)}

@@ -19,6 +19,7 @@ export const UI = {
     "We build websites, apps and business systems, then market them: media buying, social media, moderation, content and SEO. Request a quote on WhatsApp.",
   ),
   navWork: T("أعمالنا", "Work"),
+  navIndex: T("كل المشاريع", "All projects"),
   navBuild: T("البرمجة", "Software"),
   navGrow: T("الماركتينج", "Marketing"),
   navAbout: T("مين إحنا", "About"),
@@ -31,8 +32,21 @@ export const UI = {
     "بنبرمج موقعك أو تطبيقك أو السيستم بتاعك، وبعدها بنجيبله الناس: إعلانات ممولة، سوشيال ميديا، وموديريتور بيرد على عملائك.",
     "We build your website, app or business system. Then we bring it people, with paid ads, social media, and moderators who answer your customers.",
   ),
+  scrollHint: T("انزل، والبيكسل هيوريك", "Scroll. The pixel leads the way"),
+  journey: [
+    T("بيكسل واحد بيكبر.", "One pixel grows."),
+    T("يبقى موقع شغّال.", "It becomes a live site."),
+    T("إعلان يوصّله للناس.", "Ads bring people to it."),
+    T("وأول عميل يكلّمك.", "And a customer writes to you."),
+  ],
+  msgFrom: T("عميل جديد", "New customer"),
+  msgA: T("السلام عليكم، شفت إعلانكم. محتاج عرض سعر لحاوية.", "Hi, I saw your ad. I need a quote for one container."),
+  msgB: T("أهلًا بيك، تحت أمرك. التوصيل لأنهي ميناء؟", "Welcome. Which port should we ship to?"),
+  msgNote: T("محادثة توضيحية", "Sample conversation"),
+  indexTitle: T("ولسه في أكتر.", "And there's more."),
+  nextUp: T("اللي بعده", "Next"),
+  closing: T("البيكسل وصل. الدور عليك.", "The pixel made it. Your turn."),
   seeWork: T("شوف الشغل", "See the work"),
-  shapeHint: T("اختار شكل", "Pick a shape"),
   workTitle: T("شغل حقيقي، شغّال قدامك.", "Real work, shown running."),
   workText: T(
     "كل صورة هنا متصورة من المشروع نفسه وهو شغّال.",
@@ -40,10 +54,6 @@ export const UI = {
   ),
   demoNote: T("البيانات اللي في الصورة تجريبية", "Screens show demo data"),
   visit: T("افتح الموقع", "Open the site"),
-  moreTitle: T("ومشاريع تانية", "More projects"),
-  platformsTitle: T("منصات اشتغلنا على تطويرها", "Platforms we helped develop"),
-  archiveTitle: T("البدايات", "Where it started"),
-  archiveText: T("مشاريع أولى، لسه محتفظين بيها.", "Early projects we still keep around."),
   buildTitle: T("بنبنيها صح من الأول.", "Built right the first time."),
   buildText: T(
     "من صفحة هبوط واحدة لحد نظام ERP كامل. كل خدمة جنبها مشروع اتعمل بيها.",
@@ -63,25 +73,9 @@ export const UI = {
     "I'm Ahmed Shoieb, a software developer in Cairo with more than 3 years of experience. Before software I worked with corporate clients at CIB, so I look at the business before writing the first line of code.",
   ),
   cv: T("حمّل السيرة الذاتية", "Download CV"),
-  footLine: T("من أول بيكسل لحد أول عميل.", "From the first pixel to the first customer."),
   copyright: T("تصميم وبرمجة أحمد شعيب", "Designed and built by Ahmed Shoieb"),
   other: T("English", "العربية"),
 };
-
-export const SHAPES: Text[] = [
-  T("شعيب", "Shoieb"),
-  T("كود", "Code"),
-  T("تطبيق", "App"),
-  T("إعلان", "Ad"),
-  T("رسايل", "Messages"),
-  T("نمو", "Growth"),
-];
-
-export const TICKER: Text[] = [
-  T("مواقع", "Websites"), T("ميديا باينج", "Media buying"), T("تطبيقات موبايل", "Mobile apps"),
-  T("سوشيال ميديا", "Social media"), T("أنظمة ERP", "ERP systems"), T("موديريشن", "Moderation"),
-  T("متاجر إلكترونية", "Online stores"), T("SEO", "SEO"), T("بوابات دفع", "Payments"), T("محتوى وريلز", "Content and reels"),
-];
 
 export const WARDA = {
   name: T("وردة وتوبة", "Warda & Toba"),
@@ -111,8 +105,8 @@ export const WARDA = {
 
 export type Case = {
   id: string; name: string; kind: Text; text: Text; points: Text[]; tags: string[];
-  url?: string; tone: "ink" | "paper"; demo?: boolean;
-  view: "stack" | "phones" | "site"; shots: string[];
+  url?: string; demo?: boolean;
+  view: "tilt" | "phones" | "deck" | "wall"; shots: string[];
 };
 
 export const CASES: Case[] = [
@@ -124,7 +118,7 @@ export const CASES: Case[] = [
     ),
     points: [T("CRM ونقطة بيع POS", "CRM and point of sale"), T("مخازن وتصنيع", "Warehouse and manufacturing"), T("عقود وفواتير ومرتبات", "Contracts, invoices and payroll"), T("عربي وإنجليزي", "Arabic and English")],
     tags: ["Next.js", "Python", "FastAPI", "PostgreSQL", "Supabase", "Gemini"],
-    tone: "ink", demo: true, view: "stack", shots: ["operix", "operix-erp", "operix-pos"],
+     demo: true, view: "tilt", shots: ["operix", "operix-erp", "operix-pos"],
   },
   {
     id: "narinos", name: "Narino's", kind: T("تطبيق موبايل لكافيه", "Coffee shop mobile app"),
@@ -134,7 +128,7 @@ export const CASES: Case[] = [
     ),
     points: [T("13 شاشة كاملة", "13 complete screens"), T("برنامج نقاط ومكافآت", "Points and rewards"), T("تخصيص الطلب", "Custom orders"), T("دفع كارت أو محفظة أو كاش", "Card, wallet or cash checkout")],
     tags: ["React Native", "Expo"],
-    tone: "paper", demo: true, view: "phones", shots: ["narinos-rewards", "narinos-home", "narinos-detail"],
+     demo: true, view: "phones", shots: ["narinos-rewards", "narinos-home", "narinos-detail"],
   },
   {
     id: "vista-hub", name: "Vista Hub", kind: T("لوحة تحكم رحلات", "Travel admin dashboard"),
@@ -144,7 +138,7 @@ export const CASES: Case[] = [
     ),
     points: [T("واجهة عربية بالكامل", "Fully Arabic interface"), T("مراجعة محتوى وبلاغات", "Content and report moderation"), T("صلاحيات وأدوار", "Roles and permissions"), T("مراقبة حالة النظام", "System health monitoring")],
     tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
-    tone: "ink", demo: true, view: "stack", shots: ["vistahub-home", "vistahub-trips", "vistahub-users"],
+     demo: true, view: "deck", shots: ["vistahub-home", "vistahub-trips", "vistahub-users"],
   },
   {
     id: "design-hub", name: "Design Hub", kind: T("موقع مكتب تصميم داخلي", "Interior design studio site"),
@@ -154,23 +148,17 @@ export const CASES: Case[] = [
     ),
     points: [T("معرض مشاريع بالصور والفيديو", "Photo and video project gallery"), T("لوحة تحكم كاملة للمحتوى", "Full content admin"), T("عربي وإنجليزي", "Arabic and English"), T("صفحات مجهزة لجوجل", "Pages prepared for Google")],
     tags: ["React 19", "Vite", "Supabase"], url: "https://designhub.uno/",
-    tone: "paper", view: "site", shots: ["designhub-long", "designhub-work", "designhub-m"],
+     view: "wall", shots: ["designhub-long", "designhub-work", "designhub-m"],
   },
 ];
 
-export const MORE = [
-  { name: "Vista Tech", shot: "vista-tech", text: T("موقع شركة برمجيات بالعربي والإنجليزي، ومعاه صفحة لمنتج Vista SaaS.", "A bilingual software company site, with a page for its Vista SaaS product."), tags: ["Next.js 16", "Framer Motion"] },
-  { name: "Ahram Dev", shot: "ahram-dev", text: T("موقع شركة تطوير، بصفحة لكل خدمة وصور مشاركة بتتولّد لوحدها.", "A development company site with a page per service and share images generated automatically."), tags: ["Next.js", "Tailwind CSS"] },
-  { name: "TaskFlow", shot: "taskflow", text: T("إدارة مهام بالسحب والإفلات، ومعاها 24 اختبار تلقائي وتشغيل بـ Docker.", "Drag and drop task management, with 24 automated tests and Docker setup."), tags: ["React", "Node.js", "MongoDB"], demo: true },
-];
-
-export const PLATFORMS = [
+export const INDEX: { name: string | Text; shot: string; text?: Text; url?: string; demo?: boolean }[] = [
   { name: "Golden Host", shot: "goldenhost", url: "https://goldenhost.co/", text: T("بوابة التأشيرات، ولوحة الأدمن والموردين، ودفع بـ Tamara وApple Pay وWalaaOne.", "Visa portal, admin and vendor dashboard, and payments with Tamara, Apple Pay and WalaaOne.") },
   { name: "Golden4tic", shot: "golden4tic", url: "https://golden4tic.com/", text: T("محفظة الموردين، ولوحة التحكم، ودفع بـ Apple Pay وMyFatoorah والراجحي.", "Vendor wallet, dashboard, and payments with Apple Pay, MyFatoorah and Al Rajhi.") },
   { name: "TikEvent", shot: "tikevent", url: "https://v2.tikevent.com/", text: T("نظام الدخول، والصفحة الرئيسية، وحساب المستخدم، وتذاكر الدعم.", "Sign-in, home page, user accounts and support tickets.") },
-];
-
-export const ARCHIVE = [
+  { name: "Vista Tech", shot: "vista-tech", text: T("موقع شركة برمجيات بالعربي والإنجليزي، ومعاه صفحة لمنتج Vista SaaS.", "A bilingual software company site, with a page for its Vista SaaS product.") },
+  { name: "Ahram Dev", shot: "ahram-dev", text: T("موقع شركة تطوير، بصفحة لكل خدمة وصور مشاركة بتتولّد لوحدها.", "A development company site with a page per service and share images generated automatically.") },
+  { name: "TaskFlow", shot: "taskflow", text: T("إدارة مهام بالسحب والإفلات، ومعاها 24 اختبار تلقائي وتشغيل بـ Docker.", "Drag and drop task management, with 24 automated tests and Docker setup."), demo: true },
   { name: T("العربي تكس", "El Araby"), shot: "a-elaraby", url: "https://ahmedshoieb96.github.io/company-landing-1/" },
   { name: T("Kasper", "Kasper"), shot: "a-kasper", url: "https://ahmedshoieb96.github.io/MySocendProject/" },
   { name: T("DevFolio", "DevFolio"), shot: "a-devfolio", url: "https://ahmedshoieb96.github.io/DefFolio-Template/" },
@@ -184,7 +172,7 @@ export const BUILD = [
   { t: T("تطبيقات موبايل", "Mobile apps"), d: T("كود واحد لـ iOS وأندرويد، بتصميم ماشي مع هوية البراند.", "One codebase for iOS and Android, designed around the brand."), in: "Narino's", href: "#narinos", tech: "React Native, Expo" },
   { t: T("أنظمة ERP وCRM", "ERP and CRM systems"), d: T("مبيعات ومخازن وحسابات وموظفين في مكان واحد، بصلاحيات لكل دور.", "Sales, stock, accounts and staff in one place, with access by role."), in: "operixOS", href: "#operixos", tech: "FastAPI, PostgreSQL, Supabase" },
   { t: T("لوحات تحكم", "Admin dashboards"), d: T("شاشة تدير منها المحتوى والمستخدمين والطلبات من غير ما تكلم مبرمج.", "One screen to manage content, users and orders without calling a developer."), in: "Vista Hub", href: "#vista-hub", tech: "Next.js, REST APIs" },
-  { t: T("متاجر وبوابات دفع", "Stores and payments"), d: T("Apple Pay وTamara وMyFatoorah والراجحي وفيزا وماستركارد.", "Apple Pay, Tamara, MyFatoorah, Al Rajhi, Visa and Mastercard."), in: "Golden4tic", href: "#platforms", tech: "Payment gateways, wallets" },
+  { t: T("متاجر وبوابات دفع", "Stores and payments"), d: T("Apple Pay وTamara وMyFatoorah والراجحي وفيزا وماستركارد.", "Apple Pay, Tamara, MyFatoorah, Al Rajhi, Visa and Mastercard."), in: "Golden4tic", href: "#index", tech: "Payment gateways, wallets" },
   { t: T("ذكاء اصطناعي وأتمتة", "AI and automation"), d: T("مساعد بيرد من بيانات شركتك، وربط بين الأدوات اللي بتستخدمها.", "An assistant that answers from your company's data, and links between the tools you use."), in: "Warda & Toba", href: "#warda", tech: "Gemini, APIs" },
 ];
 
