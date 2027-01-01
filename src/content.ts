@@ -35,8 +35,7 @@ export const UI = {
   ),
   scrollHint: T("انزل، والبيكسل هيوريك", "Scroll. The pixel leads the way"),
   journey: [
-    T("بيكسل واحد بيكبر.", "One pixel grows."),
-    T("يبقى موقع شغّال.", "It becomes a live site."),
+    T("البيكسل بقى موقع شغّال.", "That pixel is now a live site."),
     T("إعلان يوصّله للناس.", "Ads bring people to it."),
     T("وأول عميل يكلّمك.", "And a customer writes to you."),
   ],
@@ -217,6 +216,10 @@ export const MEDIA = {
     { src: "reel-stock", w: 404, h: 720, t: T("تصوير منتج", "Product footage") },
   ],
   drone: T("لقطات درون للمحطة والأراضي حواليها", "Drone footage of the station and the fields around it"),
+  ai: {
+    t: T("الإعلان ده معمول بالـ AI.", "This ad was made with AI."),
+    d: T("إعلان 10 ثواني لوردة وتوبة. المصنع والناس اللي فيه مشاهد مولّدة، من غير يوم تصوير.", "A 10-second ad for Warda & Toba. The factory and the people in it are generated scenes, with no filming day."),
+  },
   team: [
     { t: T("تصميم", "Design"), d: T("هوية، وإعلانات، وبوستات بمقاس كل منصة.", "Identity, ads and posts sized for each platform.") },
     { t: T("تصوير", "Filming"), d: T("كاميرا ودرون في موقع شغلك.", "Camera and drone work at your location.") },

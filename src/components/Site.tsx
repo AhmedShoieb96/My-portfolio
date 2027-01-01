@@ -163,6 +163,10 @@ export default function Site({ lang }: L) {
               <ul data-focus>{MEDIA.team.map((m) => <li key={m.t.en}><b>{m.t[lang]}</b><p>{m.d[lang]}</p></li>)}</ul>
             </div>
             <ul className="crew">{MEDIA.services.map((m) => <li key={m.t.en}><h3>{m.t[lang]}</h3><p>{m.d[lang]}</p></li>)}</ul>
+            <figure className="aiad">
+              <video data-play src="/work/ai-ad.mp4" poster="/work/ai-ad.jpg" width={1280} height={720} muted loop playsInline preload="none" aria-label={MEDIA.ai.t[lang]} />
+              <figcaption><h3>{MEDIA.ai.t[lang]}</h3><p>{MEDIA.ai.d[lang]}</p></figcaption>
+            </figure>
           </div>
         </section>
 
