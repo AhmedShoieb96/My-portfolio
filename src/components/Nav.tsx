@@ -7,7 +7,7 @@ import Mark from "./Mark";
 
 export default function Nav({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
-  const links = [["#work", UI.navWork], ["#build", UI.navBuild], ["#grow", UI.navGrow], ["#about", UI.navAbout]] as const;
+  const links = [["#work", UI.navWork], ["#build", UI.navBuild], ["#grow", UI.navGrow], ["#media", UI.navMedia], ["#about", UI.navAbout]] as const;
   return (
     <header className="nav" data-open={open}>
       <a href="#top" className="brand" aria-label={UI.name[lang]}>

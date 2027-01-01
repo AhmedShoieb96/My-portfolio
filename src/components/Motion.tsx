@@ -5,7 +5,7 @@ import { signal } from "./signal";
 
 /**
  * One scroll loop for the page. Elements with data-s get --p from 0 to 1:
- * "in" while entering, "thru" across the whole pass. Lists with data-focus light the row nearest the middle.
+ * "in" while entering, "thru" across the whole pass, "pin" while its sticky child is held. Lists with data-focus light the row nearest the middle.
  */
 export default function Motion() {
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function Motion() {
       scenes.forEach((el, i) => {
         const r = at[i];
         if (r.bottom < -vh || r.top > vh * 2) return;
-        const p = el.dataset.s === "thru" ? (vh - r.top) / (vh + r.height) : (vh - r.top) / (vh * 0.85);
+        const p = el.dataset.s === "pin" ? -r.top / (r.height - vh) : el.dataset.s === "thru" ? (vh - r.top) / (vh + r.height) : (vh - r.top) / (vh * 0.85);
         el.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
       });
       lists.forEach((rows) => {
@@ -64,6 +64,13 @@ export default function Motion() {
     cleanup.push(() => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); });
 
     if (!still) {
+      // Footage loads and plays only while it is on screen.
+      const film = new IntersectionObserver((es) => es.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+      }), { rootMargin: "20% 0px" });
+      all("video[data-play]").forEach((v) => film.observe(v));
+      cleanup.push(() => film.disconnect());
       const io = new IntersectionObserver(
         (es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("in"); } }),
         { rootMargin: "0px 0px -14% 0px" },

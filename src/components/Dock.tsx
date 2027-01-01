@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, MessageCircle } from "lucide-react";
 import { FORM, SITE, UI, type Lang } from "@/content";
 
-const STOPS = [["work", UI.navWork], ["index", UI.navIndex], ["build", UI.navBuild], ["grow", UI.navGrow], ["about", UI.navAbout], ["quote", UI.quote]] as const;
+const STOPS = [["work", UI.navWork], ["index", UI.navIndex], ["build", UI.navBuild], ["grow", UI.navGrow], ["media", UI.navMedia], ["about", UI.navAbout], ["quote", UI.quote]] as const;
 
 /** Keeps the pixel, the next chapter and the way to get in touch at hand all the way down. */
 export default function Dock({ lang }: { lang: Lang }) {

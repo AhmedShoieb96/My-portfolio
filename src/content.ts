@@ -15,13 +15,14 @@ export const UI = {
   name: T("أحمد شعيب", "Ahmed Shoieb"),
   title: T("أحمد شعيب | برمجة وديجيتال ماركتينج", "Ahmed Shoieb | Software and digital marketing"),
   metaDesc: T(
-    "بنصمم ونبرمج مواقع وتطبيقات وأنظمة، وبنسوّقها: ميديا باينج، سوشيال ميديا، موديريشن، محتوى وSEO. اطلب عرض سعر على واتساب.",
-    "We build websites, apps and business systems, then market them: media buying, social media, moderation, content and SEO. Request a quote on WhatsApp.",
+    "بنصمم ونبرمج مواقع وتطبيقات وأنظمة، وبنسوّقها: ميديا باينج، سوشيال ميديا، موديريشن، تصوير وSEO. اطلب عرض سعر على واتساب.",
+    "We build websites, apps and business systems, then market them: media buying, social media, moderation, filming and SEO. Request a quote on WhatsApp.",
   ),
   navWork: T("أعمالنا", "Work"),
   navIndex: T("كل المشاريع", "All projects"),
   navBuild: T("البرمجة", "Software"),
   navGrow: T("الماركتينج", "Marketing"),
+  navMedia: T("التصوير", "Production"),
   navAbout: T("مين إحنا", "About"),
   quote: T("اطلب عرض سعر", "Request a quote"),
   menu: T("القائمة", "Menu"),
@@ -67,6 +68,11 @@ export const UI = {
     "Our marketing work is split into disciplines. Try each one yourself.",
   ),
   youGet: T("بتستلم إيه", "What you get"),
+  mediaTitle: T("وإحنا كمان اللي بنصوّر.", "We shoot it too."),
+  mediaText: T(
+    "ميديا برودكشن كاملة، من التصوير بالدرون والكاميرا لحد الإعلان الجاهز للنشر. اللقطات دي من تصوير محطة الوردة لوردة وتوبة.",
+    "Full media production, from drone and camera work to an ad that's ready to run. This footage is from the Alwarda station shoot for Warda & Toba.",
+  ),
   stepsTitle: T("الشغل بيمشي إزاي", "How a project runs"),
   aboutTitle: T("كود، وخبرة في التعامل مع العملاء.", "Code, plus years facing customers."),
   aboutText: T(
@@ -200,6 +206,22 @@ export const GROW: { id: DemoId; t: Text; d: Text; get: Text[] }[] = [
     get: [T("بحث كلمات مفتاحية", "Keyword research"), T("سرعة وبنية صفحات سليمة", "Speed and sound page structure"), T("مقالات بلغة جمهورك", "Articles in your audience's language"), T("بيانات منظمة لجوجل", "Structured data for Google")] },
 ];
 
+export const MEDIA = {
+  clips: [
+    { src: "film", w: 1280, h: 720, t: T("فيلم تعريفي للشركة", "Company film") },
+    { src: "reel-line", w: 404, h: 720, t: T("مقابلة وريلز", "Interview and reels") },
+    { src: "reel-stock", w: 404, h: 720, t: T("تصوير منتج", "Product footage") },
+  ],
+  drone: T("لقطات درون للمحطة والأراضي حواليها", "Drone footage of the station and the fields around it"),
+  services: [
+    { t: T("تصوير بالدرون", "Drone filming"), d: T("لقطات جوية توضّح حجم المكان وموقعه.", "Aerial shots that show the size of a place and where it stands.") },
+    { t: T("أفلام شركات ومقابلات", "Company films and interviews"), d: T("صاحب الشغل يحكي، والكاميرا تورّي الشغل نفسه.", "The owner tells the story while the camera shows the work.") },
+    { t: T("ريلز", "Reels"), d: T("تصوير ومونتاج بالطول، مقاس الموبايل.", "Shot and edited vertically, sized for phones.") },
+    { t: T("فيديوهات بالـ AI", "AI videos"), d: T("مشاهد تتعمل من غير موقع تصوير.", "Scenes made without a filming location.") },
+    { t: T("إعلانات بالـ AI", "AI ads"), d: T("أكتر من نسخة للإعلان الواحد، عشان نختبر أنهي أحسن.", "Several versions of one ad, so we can test which works best.") },
+  ],
+};
+
 export const STEPS = [
   { t: T("نفهم", "Understand"), d: T("مكالمة عن نشاطك وعملائك وهدفك.", "A call about your business, customers and goal.") },
   { t: T("نصمم", "Design"), d: T("تشوف الشكل وتعدّل قبل الكود.", "You see and adjust the look before any code.") },
@@ -227,7 +249,7 @@ export const FORM = {
   step3: T("بياناتك", "About you"),
   services: [
     T("موقع أو صفحة هبوط", "Website or landing page"), T("تطبيق موبايل", "Mobile app"), T("نظام ERP أو لوحة تحكم", "ERP or dashboard"), T("متجر إلكتروني", "Online store"),
-    T("ميديا باينج", "Media buying"), T("إدارة سوشيال ميديا", "Social media management"), T("موديريتور", "Moderation"), T("تصميم وفيديو", "Design and video"), T("SEO وتتبع", "SEO and tracking"),
+    T("ميديا باينج", "Media buying"), T("إدارة سوشيال ميديا", "Social media management"), T("موديريتور", "Moderation"), T("تصميم وفيديو", "Design and video"), T("تصوير وميديا برودكشن", "Filming and media production"), T("فيديو أو إعلان بالـ AI", "AI video or ad"), T("SEO وتتبع", "SEO and tracking"),
   ],
   budgetQ: T("الميزانية التقريبية", "Rough budget"),
   budgets: [T("أقل من 10 آلاف جنيه", "Under EGP 10,000"), T("10 – 30 ألف", "EGP 10,000 – 30,000"), T("30 – 75 ألف", "EGP 30,000 – 75,000"), T("أكتر من 75 ألف", "Over EGP 75,000"), T("لسه مش محددة", "Not decided yet")],

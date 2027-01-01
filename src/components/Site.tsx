@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { BUILD, CASES, FORM, INDEX, PATH, SITE, SKILLS, STEPS, UI, WARDA as WT, type Case, type Lang } from "@/content";
+import { BUILD, CASES, FORM, INDEX, MEDIA, PATH, SITE, SKILLS, STEPS, UI, WARDA as WT, type Case, type Lang } from "@/content";
 import Dock from "./Dock";
 import Grow from "./Grow";
 import Journey from "./Journey";
@@ -138,6 +138,27 @@ export default function Site({ lang }: L) {
           <div className="wrap">
             <div className="open"><h2 data-r>{UI.growTitle[lang]}</h2><p data-r>{UI.growText[lang]}</p></div>
             <Grow lang={lang} />
+          </div>
+        </section>
+
+        <section id="media" className="media" data-view="Media production">
+          <div className="cine" data-s="pin">
+            <div className="sky">
+              <video data-play src="/work/drone.mp4" poster="/work/drone.jpg" muted loop playsInline preload="none" aria-label={MEDIA.drone[lang]} />
+              <h2>{UI.mediaTitle[lang]}</h2>
+            </div>
+          </div>
+          <div className="wrap">
+            <p className="big">{UI.mediaText[lang]}</p>
+            <div className="reels">
+              {MEDIA.clips.map((m) => (
+                <figure key={m.src} style={{ "--r": m.w / m.h } as React.CSSProperties}>
+                  <video data-play src={`/work/${m.src}.mp4`} poster={`/work/${m.src}.jpg`} width={m.w} height={m.h} muted loop playsInline preload="none" aria-label={m.t[lang]} />
+                  <figcaption>{m.t[lang]}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <ul className="crew">{MEDIA.services.map((m) => <li key={m.t.en}><h3>{m.t[lang]}</h3><p>{m.d[lang]}</p></li>)}</ul>
           </div>
         </section>
 
