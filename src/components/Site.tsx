@@ -61,7 +61,16 @@ function CaseView({ c, lang }: { c: Case } & L) {
       </div>
     );
   }
-  return <div className={"v-" + c.view} data-s="in">{c.shots.map((s, i) => <Shot key={s} src={s} alt={alt(i)} />)}</div>;
+  const deck = (all: string[], cls: string) => <div className={cls} data-s="in">{all.map((s, i) => <Shot key={s} src={s} alt={alt(i)} />)}</div>;
+  if (c.view === "app") {
+    return (
+      <>
+        <div className="v-app" data-s="thru">{c.shots.map((s, i) => <Phone key={s} src={s} alt={alt(i)} />)}</div>
+        {c.deck && deck(c.deck, "v-deck")}
+      </>
+    );
+  }
+  return deck(c.shots, "v-" + c.view);
 }
 
 export default function Site({ lang }: L) {
@@ -79,7 +88,7 @@ export default function Site({ lang }: L) {
           {CASES.map((c) => (
             <article key={c.id} id={c.id} className={"case c-" + c.view} data-view={c.name}>
               <div className="case-text">
-                <h3 dir="ltr">{c.name}</h3>
+                <h3 dir="ltr">{c.name}{c.icon && <Image src={`/work/${c.icon}.webp`} width={167} height={167} alt="" />}</h3>
                 <div>
                   <p className="kind">{c.kind[lang]}</p>
                   <p className="big">{c.text[lang]}</p>
@@ -102,7 +111,7 @@ export default function Site({ lang }: L) {
             <ul data-focus>
               {INDEX.map((m) => {
                 const name = typeof m.name === "string" ? m.name : m.name[lang];
-                const inner = <><b><bdi>{name}</bdi></b>{m.text && <span>{m.text[lang]}{m.demo && ` ${UI.demoNote[lang]}.`}</span>}{m.url && <ArrowUpRight aria-hidden="true" />}</>;
+                const inner = <><b><bdi>{name}</bdi></b>{m.team && <em>{UI.team[lang]}</em>}{m.text && <span>{m.text[lang]}{m.demo && ` ${UI.demoNote[lang]}.`}</span>}{m.url && <ArrowUpRight aria-hidden="true" />}</>;
                 return (
                   <li key={m.shot}>
                     {m.url ? <a data-row href={m.url} target="_blank" rel="noopener noreferrer" data-ev="OpenProject" data-evd={name}>{inner}</a> : <div data-row>{inner}</div>}
