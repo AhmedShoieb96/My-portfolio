@@ -158,6 +158,10 @@ export default function Site({ lang }: L) {
                 </figure>
               ))}
             </div>
+            <div className="team">
+              <div><h3>{UI.teamTitle[lang]}</h3><p className="big">{UI.teamText[lang]}</p></div>
+              <ul data-focus>{MEDIA.team.map((m) => <li key={m.t.en}><b>{m.t[lang]}</b><p>{m.d[lang]}</p></li>)}</ul>
+            </div>
             <ul className="crew">{MEDIA.services.map((m) => <li key={m.t.en}><h3>{m.t[lang]}</h3><p>{m.d[lang]}</p></li>)}</ul>
           </div>
         </section>
@@ -177,7 +181,6 @@ export default function Site({ lang }: L) {
               <p data-r>{UI.aboutText[lang]}</p>
               <dl>{PATH.map((p) => <div key={p.t.en}><dt>{p.y[lang]}</dt><dd>{p.t[lang]}</dd></div>)}</dl>
               <Tags all={SKILLS} />
-              <a className="btn dark" href="/cv.pdf" target="_blank" data-ev="Download" data-evd="CV">{UI.cv[lang]}</a>
             </div>
           </div>
         </section>

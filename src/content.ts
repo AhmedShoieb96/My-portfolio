@@ -73,13 +73,17 @@ export const UI = {
     "ميديا برودكشن كاملة، من التصوير بالدرون والكاميرا لحد الإعلان الجاهز للنشر. اللقطات دي من تصوير محطة الوردة لوردة وتوبة.",
     "Full media production, from drone and camera work to an ad that's ready to run. This footage is from the Alwarda station shoot for Warda & Toba.",
   ),
+  teamTitle: T("كل شغلانة ليها متخصص.", "A specialist for every job."),
+  teamText: T(
+    "معايا تيم جاهز ينفّذ التصميم والتصوير والمونتاج. كل واحد فيهم شغال في تخصصه، وإنت بتتعامل مع جهة واحدة.",
+    "I work with a team that's ready to handle design, filming and editing. Each person sticks to their own craft, and you deal with one contact.",
+  ),
   stepsTitle: T("الشغل بيمشي إزاي", "How a project runs"),
   aboutTitle: T("كود، وخبرة في التعامل مع العملاء.", "Code, plus years facing customers."),
   aboutText: T(
-    "أنا أحمد شعيب، مطوّر برمجيات من القاهرة بخبرة أكتر من 3 سنين. قبل البرمجة اشتغلت في البنك التجاري الدولي CIB مع عملاء الشركات، فبفهم البيزنس قبل ما أكتب أول سطر كود.",
-    "I'm Ahmed Shoieb, a software developer in Cairo with more than 3 years of experience. Before software I worked with corporate clients at CIB, so I look at the business before writing the first line of code.",
+    "أنا أحمد شعيب، مطوّر برمجيات من القاهرة بخبرة أكتر من 3 سنين. قبل البرمجة اشتغلت في البنك التجاري الدولي CIB مع عملاء الشركات، فبفهم البيزنس قبل ما أكتب أول سطر كود. ومعايا تيم متخصص في التصميم والتصوير والمونتاج.",
+    "I'm Ahmed Shoieb, a software developer in Cairo with more than 3 years of experience. Before software I worked with corporate clients at CIB, so I look at the business before writing the first line of code. A specialist team works with me on design, filming and editing.",
   ),
-  cv: T("حمّل السيرة الذاتية", "Download CV"),
   copyright: T("تصميم وبرمجة أحمد شعيب", "Designed and built by Ahmed Shoieb"),
   other: T("English", "العربية"),
 };
@@ -213,6 +217,11 @@ export const MEDIA = {
     { src: "reel-stock", w: 404, h: 720, t: T("تصوير منتج", "Product footage") },
   ],
   drone: T("لقطات درون للمحطة والأراضي حواليها", "Drone footage of the station and the fields around it"),
+  team: [
+    { t: T("تصميم", "Design"), d: T("هوية، وإعلانات، وبوستات بمقاس كل منصة.", "Identity, ads and posts sized for each platform.") },
+    { t: T("تصوير", "Filming"), d: T("كاميرا ودرون في موقع شغلك.", "Camera and drone work at your location.") },
+    { t: T("مونتاج", "Editing"), d: T("تقطيع وألوان وموشن، لحد النسخة الجاهزة للنشر.", "Cutting, colour and motion, up to the version you publish.") },
+  ],
   services: [
     { t: T("تصوير بالدرون", "Drone filming"), d: T("لقطات جوية توضّح حجم المكان وموقعه.", "Aerial shots that show the size of a place and where it stands.") },
     { t: T("أفلام شركات ومقابلات", "Company films and interviews"), d: T("صاحب الشغل يحكي، والكاميرا تورّي الشغل نفسه.", "The owner tells the story while the camera shows the work.") },
